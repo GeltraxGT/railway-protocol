@@ -1,0 +1,1906 @@
+{
+  "policies": [
+    "fifo",
+    "priority",
+    "railway"
+  ],
+  "results": {
+    "fifo": {
+      "disruption": {
+        "mean": {
+          "block_utilisation": 0.24528,
+          "completed": 40.0,
+          "deadlocks": 1.0,
+          "elapsed_ticks": 625.2,
+          "express_mean_delay": 19.4096,
+          "local_max_wait": 51.8,
+          "local_mean_delay": 10.0614,
+          "mean_delay": 12.8988,
+          "p95_delay": 55.2,
+          "seed": 44.0,
+          "signal_waits": 519.6,
+          "spawned": 41.0,
+          "stuck": 1.0,
+          "throughput_per_100ticks": 6.6268
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.2598,
+              "completed": 40,
+              "deadlocks": 1,
+              "elapsed_ticks": 564,
+              "express_mean_delay": 15.692,
+              "local_max_wait": 90,
+              "local_mean_delay": 14.526,
+              "mean_delay": 13.625,
+              "p95_delay": 77,
+              "policy": "fifo",
+              "scenario": "disruption",
+              "seed": 42,
+              "signal_waits": 545,
+              "spawned": 41,
+              "stuck": 1,
+              "throughput_per_100ticks": 7.092
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3207,
+              "completed": 40,
+              "deadlocks": 1,
+              "elapsed_ticks": 516,
+              "express_mean_delay": 35.545,
+              "local_max_wait": 73,
+              "local_mean_delay": 15.286,
+              "mean_delay": 21.225,
+              "p95_delay": 77,
+              "policy": "fifo",
+              "scenario": "disruption",
+              "seed": 43,
+              "signal_waits": 863,
+              "spawned": 41,
+              "stuck": 1,
+              "throughput_per_100ticks": 7.752
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.1893,
+              "completed": 41,
+              "deadlocks": 0,
+              "elapsed_ticks": 711,
+              "express_mean_delay": 9.2,
+              "local_max_wait": 12,
+              "local_mean_delay": 2.2,
+              "mean_delay": 5.829,
+              "p95_delay": 23,
+              "policy": "fifo",
+              "scenario": "disruption",
+              "seed": 44,
+              "signal_waits": 239,
+              "spawned": 41,
+              "stuck": 0,
+              "throughput_per_100ticks": 5.767
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2791,
+              "completed": 39,
+              "deadlocks": 2,
+              "elapsed_ticks": 507,
+              "express_mean_delay": 28.5,
+              "local_max_wait": 65,
+              "local_mean_delay": 15.857,
+              "mean_delay": 18.59,
+              "p95_delay": 74,
+              "policy": "fifo",
+              "scenario": "disruption",
+              "seed": 45,
+              "signal_waits": 742,
+              "spawned": 41,
+              "stuck": 2,
+              "throughput_per_100ticks": 7.692
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.1775,
+              "completed": 40,
+              "deadlocks": 1,
+              "elapsed_ticks": 828,
+              "express_mean_delay": 8.111,
+              "local_max_wait": 19,
+              "local_mean_delay": 2.438,
+              "mean_delay": 5.225,
+              "p95_delay": 25,
+              "policy": "fifo",
+              "scenario": "disruption",
+              "seed": 46,
+              "signal_waits": 209,
+              "spawned": 41,
+              "stuck": 1,
+              "throughput_per_100ticks": 4.831
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "freight_surge": {
+        "mean": {
+          "block_utilisation": 0.29202,
+          "completed": 45.8,
+          "deadlocks": 2.2,
+          "elapsed_ticks": 732.2,
+          "express_mean_delay": 13.192000000000002,
+          "local_max_wait": 18.0,
+          "local_mean_delay": 5.561,
+          "mean_delay": 7.563599999999999,
+          "p95_delay": 25.0,
+          "seed": 44.0,
+          "signal_waits": 361.6,
+          "spawned": 48.0,
+          "stuck": 2.2,
+          "throughput_per_100ticks": 6.2948
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.3054,
+              "completed": 46,
+              "deadlocks": 2,
+              "elapsed_ticks": 695,
+              "express_mean_delay": 11.923,
+              "local_max_wait": 11,
+              "local_mean_delay": 4.444,
+              "mean_delay": 6.891,
+              "p95_delay": 24,
+              "policy": "fifo",
+              "scenario": "freight_surge",
+              "seed": 42,
+              "signal_waits": 324,
+              "spawned": 48,
+              "stuck": 2,
+              "throughput_per_100ticks": 6.619
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3171,
+              "completed": 46,
+              "deadlocks": 2,
+              "elapsed_ticks": 801,
+              "express_mean_delay": 21.667,
+              "local_max_wait": 16,
+              "local_mean_delay": 4.2,
+              "mean_delay": 9.196,
+              "p95_delay": 25,
+              "policy": "fifo",
+              "scenario": "freight_surge",
+              "seed": 43,
+              "signal_waits": 443,
+              "spawned": 48,
+              "stuck": 2,
+              "throughput_per_100ticks": 5.743
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2898,
+              "completed": 46,
+              "deadlocks": 2,
+              "elapsed_ticks": 701,
+              "express_mean_delay": 11.125,
+              "local_max_wait": 34,
+              "local_mean_delay": 8.375,
+              "mean_delay": 8.957,
+              "p95_delay": 29,
+              "policy": "fifo",
+              "scenario": "freight_surge",
+              "seed": 44,
+              "signal_waits": 435,
+              "spawned": 48,
+              "stuck": 2,
+              "throughput_per_100ticks": 6.562
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2999,
+              "completed": 47,
+              "deadlocks": 1,
+              "elapsed_ticks": 672,
+              "express_mean_delay": 13.091,
+              "local_max_wait": 22,
+              "local_mean_delay": 8.286,
+              "mean_delay": 8.66,
+              "p95_delay": 29,
+              "policy": "fifo",
+              "scenario": "freight_surge",
+              "seed": 45,
+              "signal_waits": 413,
+              "spawned": 48,
+              "stuck": 1,
+              "throughput_per_100ticks": 6.994
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2479,
+              "completed": 44,
+              "deadlocks": 4,
+              "elapsed_ticks": 792,
+              "express_mean_delay": 8.154,
+              "local_max_wait": 7,
+              "local_mean_delay": 2.5,
+              "mean_delay": 4.114,
+              "p95_delay": 18,
+              "policy": "fifo",
+              "scenario": "freight_surge",
+              "seed": 46,
+              "signal_waits": 193,
+              "spawned": 48,
+              "stuck": 4,
+              "throughput_per_100ticks": 5.556
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "light": {
+        "mean": {
+          "block_utilisation": 0.06904,
+          "completed": 14.0,
+          "deadlocks": 0.0,
+          "elapsed_ticks": 647.2,
+          "express_mean_delay": 0.9199999999999999,
+          "local_max_wait": 4.0,
+          "local_mean_delay": 1.05,
+          "mean_delay": 0.7712000000000001,
+          "p95_delay": 4.6,
+          "seed": 44.0,
+          "signal_waits": 10.8,
+          "spawned": 14.0,
+          "stuck": 0.0,
+          "throughput_per_100ticks": 2.2228000000000003
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.0453,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 756,
+              "express_mean_delay": 0.0,
+              "local_max_wait": 0,
+              "local_mean_delay": 0.0,
+              "mean_delay": 0.0,
+              "p95_delay": 0,
+              "policy": "fifo",
+              "scenario": "light",
+              "seed": 42,
+              "signal_waits": 0,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 1.852
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0798,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 528,
+              "express_mean_delay": 2.6,
+              "local_max_wait": 10,
+              "local_mean_delay": 2.875,
+              "mean_delay": 2.571,
+              "p95_delay": 10,
+              "policy": "fifo",
+              "scenario": "light",
+              "seed": 43,
+              "signal_waits": 36,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 2.652
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0583,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 778,
+              "express_mean_delay": 0.0,
+              "local_max_wait": 3,
+              "local_mean_delay": 0.375,
+              "mean_delay": 0.214,
+              "p95_delay": 3,
+              "policy": "fifo",
+              "scenario": "light",
+              "seed": 44,
+              "signal_waits": 3,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 1.799
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0889,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 533,
+              "express_mean_delay": 0.0,
+              "local_max_wait": 5,
+              "local_mean_delay": 1.75,
+              "mean_delay": 0.5,
+              "p95_delay": 5,
+              "policy": "fifo",
+              "scenario": "light",
+              "seed": 45,
+              "signal_waits": 7,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 2.627
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0729,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 641,
+              "express_mean_delay": 2.0,
+              "local_max_wait": 2,
+              "local_mean_delay": 0.25,
+              "mean_delay": 0.571,
+              "p95_delay": 5,
+              "policy": "fifo",
+              "scenario": "light",
+              "seed": 46,
+              "signal_waits": 8,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 2.184
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "rush_hour": {
+        "mean": {
+          "block_utilisation": 0.23837999999999998,
+          "completed": 54.8,
+          "deadlocks": 1.2,
+          "elapsed_ticks": 695.4,
+          "express_mean_delay": 6.2466,
+          "local_max_wait": 13.4,
+          "local_mean_delay": 3.0692,
+          "mean_delay": 4.4132,
+          "p95_delay": 17.2,
+          "seed": 44.0,
+          "signal_waits": 246.6,
+          "spawned": 56.0,
+          "stuck": 1.2,
+          "throughput_per_100ticks": 7.951600000000001
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.223,
+              "completed": 55,
+              "deadlocks": 1,
+              "elapsed_ticks": 713,
+              "express_mean_delay": 5.519,
+              "local_max_wait": 13,
+              "local_mean_delay": 2.632,
+              "mean_delay": 4.0,
+              "p95_delay": 15,
+              "policy": "fifo",
+              "scenario": "rush_hour",
+              "seed": 42,
+              "signal_waits": 222,
+              "spawned": 56,
+              "stuck": 1,
+              "throughput_per_100ticks": 7.714
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2608,
+              "completed": 54,
+              "deadlocks": 2,
+              "elapsed_ticks": 647,
+              "express_mean_delay": 7.48,
+              "local_max_wait": 10,
+              "local_mean_delay": 2.074,
+              "mean_delay": 4.648,
+              "p95_delay": 14,
+              "policy": "fifo",
+              "scenario": "rush_hour",
+              "seed": 43,
+              "signal_waits": 252,
+              "spawned": 56,
+              "stuck": 2,
+              "throughput_per_100ticks": 8.346
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2218,
+              "completed": 55,
+              "deadlocks": 1,
+              "elapsed_ticks": 763,
+              "express_mean_delay": 6.769,
+              "local_max_wait": 15,
+              "local_mean_delay": 4.364,
+              "mean_delay": 5.2,
+              "p95_delay": 30,
+              "policy": "fifo",
+              "scenario": "rush_hour",
+              "seed": 44,
+              "signal_waits": 295,
+              "spawned": 56,
+              "stuck": 1,
+              "throughput_per_100ticks": 7.208
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2065,
+              "completed": 55,
+              "deadlocks": 1,
+              "elapsed_ticks": 759,
+              "express_mean_delay": 1.846,
+              "local_max_wait": 14,
+              "local_mean_delay": 2.0,
+              "mean_delay": 2.018,
+              "p95_delay": 10,
+              "policy": "fifo",
+              "scenario": "rush_hour",
+              "seed": 45,
+              "signal_waits": 114,
+              "spawned": 56,
+              "stuck": 1,
+              "throughput_per_100ticks": 7.246
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2798,
+              "completed": 55,
+              "deadlocks": 1,
+              "elapsed_ticks": 595,
+              "express_mean_delay": 9.619,
+              "local_max_wait": 15,
+              "local_mean_delay": 4.276,
+              "mean_delay": 6.2,
+              "p95_delay": 17,
+              "policy": "fifo",
+              "scenario": "rush_hour",
+              "seed": 46,
+              "signal_waits": 350,
+              "spawned": 56,
+              "stuck": 1,
+              "throughput_per_100ticks": 9.244
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "single_track_bottleneck": {
+        "mean": {
+          "block_utilisation": 0.27914,
+          "completed": 46.4,
+          "deadlocks": 1.6,
+          "elapsed_ticks": 658.6,
+          "express_mean_delay": 10.1244,
+          "local_max_wait": 21.0,
+          "local_mean_delay": 4.826,
+          "mean_delay": 6.8892,
+          "p95_delay": 22.6,
+          "seed": 44.0,
+          "signal_waits": 328.2,
+          "spawned": 48.0,
+          "stuck": 1.6,
+          "throughput_per_100ticks": 7.182599999999999
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.2355,
+              "completed": 47,
+              "deadlocks": 1,
+              "elapsed_ticks": 847,
+              "express_mean_delay": 7.667,
+              "local_max_wait": 14,
+              "local_mean_delay": 3.0,
+              "mean_delay": 4.064,
+              "p95_delay": 14,
+              "policy": "fifo",
+              "scenario": "single_track_bottleneck",
+              "seed": 42,
+              "signal_waits": 191,
+              "spawned": 48,
+              "stuck": 1,
+              "throughput_per_100ticks": 5.549
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2779,
+              "completed": 47,
+              "deadlocks": 1,
+              "elapsed_ticks": 582,
+              "express_mean_delay": 9.316,
+              "local_max_wait": 18,
+              "local_mean_delay": 6.158,
+              "mean_delay": 7.255,
+              "p95_delay": 23,
+              "policy": "fifo",
+              "scenario": "single_track_bottleneck",
+              "seed": 43,
+              "signal_waits": 344,
+              "spawned": 48,
+              "stuck": 1,
+              "throughput_per_100ticks": 8.076
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3015,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 590,
+              "express_mean_delay": 11.739,
+              "local_max_wait": 19,
+              "local_mean_delay": 3.125,
+              "mean_delay": 7.75,
+              "p95_delay": 30,
+              "policy": "fifo",
+              "scenario": "single_track_bottleneck",
+              "seed": 44,
+              "signal_waits": 372,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 8.136
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2737,
+              "completed": 45,
+              "deadlocks": 3,
+              "elapsed_ticks": 611,
+              "express_mean_delay": 8.1,
+              "local_max_wait": 13,
+              "local_mean_delay": 2.714,
+              "mean_delay": 5.933,
+              "p95_delay": 19,
+              "policy": "fifo",
+              "scenario": "single_track_bottleneck",
+              "seed": 45,
+              "signal_waits": 282,
+              "spawned": 48,
+              "stuck": 3,
+              "throughput_per_100ticks": 7.365
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3071,
+              "completed": 45,
+              "deadlocks": 3,
+              "elapsed_ticks": 663,
+              "express_mean_delay": 13.8,
+              "local_max_wait": 41,
+              "local_mean_delay": 9.133,
+              "mean_delay": 9.444,
+              "p95_delay": 27,
+              "policy": "fifo",
+              "scenario": "single_track_bottleneck",
+              "seed": 46,
+              "signal_waits": 452,
+              "spawned": 48,
+              "stuck": 3,
+              "throughput_per_100ticks": 6.787
+            },
+            "seed": 46
+          }
+        ]
+      }
+    },
+    "priority": {
+      "disruption": {
+        "mean": {
+          "block_utilisation": 0.24436,
+          "completed": 40.0,
+          "deadlocks": 1.0,
+          "elapsed_ticks": 625.2,
+          "express_mean_delay": 16.476599999999998,
+          "local_max_wait": 53.4,
+          "local_mean_delay": 9.409,
+          "mean_delay": 11.9628,
+          "p95_delay": 53.0,
+          "seed": 44.0,
+          "signal_waits": 484.8,
+          "spawned": 41.0,
+          "stuck": 1.0,
+          "throughput_per_100ticks": 6.6268
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.258,
+              "completed": 40,
+              "deadlocks": 1,
+              "elapsed_ticks": 564,
+              "express_mean_delay": 13.0,
+              "local_max_wait": 90,
+              "local_mean_delay": 14.167,
+              "mean_delay": 12.9,
+              "p95_delay": 73,
+              "policy": "priority",
+              "scenario": "disruption",
+              "seed": 42,
+              "signal_waits": 529,
+              "spawned": 41,
+              "stuck": 1,
+              "throughput_per_100ticks": 7.092
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3147,
+              "completed": 40,
+              "deadlocks": 1,
+              "elapsed_ticks": 516,
+              "express_mean_delay": 28.364,
+              "local_max_wait": 73,
+              "local_mean_delay": 12.19,
+              "mean_delay": 18.975,
+              "p95_delay": 73,
+              "policy": "priority",
+              "scenario": "disruption",
+              "seed": 43,
+              "signal_waits": 766,
+              "spawned": 41,
+              "stuck": 1,
+              "throughput_per_100ticks": 7.752
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.1886,
+              "completed": 41,
+              "deadlocks": 0,
+              "elapsed_ticks": 711,
+              "express_mean_delay": 8.933,
+              "local_max_wait": 12,
+              "local_mean_delay": 1.8,
+              "mean_delay": 5.585,
+              "p95_delay": 23,
+              "policy": "priority",
+              "scenario": "disruption",
+              "seed": 44,
+              "signal_waits": 229,
+              "spawned": 41,
+              "stuck": 0,
+              "throughput_per_100ticks": 5.767
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.283,
+              "completed": 39,
+              "deadlocks": 2,
+              "elapsed_ticks": 507,
+              "express_mean_delay": 24.308,
+              "local_max_wait": 73,
+              "local_mean_delay": 16.2,
+              "mean_delay": 17.179,
+              "p95_delay": 71,
+              "policy": "priority",
+              "scenario": "disruption",
+              "seed": 45,
+              "signal_waits": 693,
+              "spawned": 41,
+              "stuck": 2,
+              "throughput_per_100ticks": 7.692
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.1775,
+              "completed": 40,
+              "deadlocks": 1,
+              "elapsed_ticks": 828,
+              "express_mean_delay": 7.778,
+              "local_max_wait": 19,
+              "local_mean_delay": 2.688,
+              "mean_delay": 5.175,
+              "p95_delay": 25,
+              "policy": "priority",
+              "scenario": "disruption",
+              "seed": 46,
+              "signal_waits": 207,
+              "spawned": 41,
+              "stuck": 1,
+              "throughput_per_100ticks": 4.831
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "freight_surge": {
+        "mean": {
+          "block_utilisation": 0.29178000000000004,
+          "completed": 46.0,
+          "deadlocks": 2.0,
+          "elapsed_ticks": 732.2,
+          "express_mean_delay": 8.553799999999999,
+          "local_max_wait": 19.8,
+          "local_mean_delay": 5.2512,
+          "mean_delay": 6.848000000000001,
+          "p95_delay": 24.0,
+          "seed": 44.0,
+          "signal_waits": 323.2,
+          "spawned": 48.0,
+          "stuck": 2.0,
+          "throughput_per_100ticks": 6.3225999999999996
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.309,
+              "completed": 47,
+              "deadlocks": 1,
+              "elapsed_ticks": 695,
+              "express_mean_delay": 7.923,
+              "local_max_wait": 11,
+              "local_mean_delay": 4.222,
+              "mean_delay": 6.213,
+              "p95_delay": 19,
+              "policy": "priority",
+              "scenario": "freight_surge",
+              "seed": 42,
+              "signal_waits": 292,
+              "spawned": 48,
+              "stuck": 1,
+              "throughput_per_100ticks": 6.763
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3141,
+              "completed": 45,
+              "deadlocks": 3,
+              "elapsed_ticks": 801,
+              "express_mean_delay": 12.5,
+              "local_max_wait": 16,
+              "local_mean_delay": 4.2,
+              "mean_delay": 8.822,
+              "p95_delay": 24,
+              "policy": "priority",
+              "scenario": "freight_surge",
+              "seed": 43,
+              "signal_waits": 412,
+              "spawned": 48,
+              "stuck": 3,
+              "throughput_per_100ticks": 5.618
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2932,
+              "completed": 47,
+              "deadlocks": 1,
+              "elapsed_ticks": 701,
+              "express_mean_delay": 7.5,
+              "local_max_wait": 34,
+              "local_mean_delay": 7.0,
+              "mean_delay": 7.426,
+              "p95_delay": 32,
+              "policy": "priority",
+              "scenario": "freight_surge",
+              "seed": 44,
+              "signal_waits": 349,
+              "spawned": 48,
+              "stuck": 1,
+              "throughput_per_100ticks": 6.705
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2939,
+              "completed": 46,
+              "deadlocks": 2,
+              "elapsed_ticks": 672,
+              "express_mean_delay": 9.0,
+              "local_max_wait": 22,
+              "local_mean_delay": 7.167,
+              "mean_delay": 7.935,
+              "p95_delay": 29,
+              "policy": "priority",
+              "scenario": "freight_surge",
+              "seed": 45,
+              "signal_waits": 380,
+              "spawned": 48,
+              "stuck": 2,
+              "throughput_per_100ticks": 6.845
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2487,
+              "completed": 45,
+              "deadlocks": 3,
+              "elapsed_ticks": 792,
+              "express_mean_delay": 5.846,
+              "local_max_wait": 16,
+              "local_mean_delay": 3.667,
+              "mean_delay": 3.844,
+              "p95_delay": 16,
+              "policy": "priority",
+              "scenario": "freight_surge",
+              "seed": 46,
+              "signal_waits": 183,
+              "spawned": 48,
+              "stuck": 3,
+              "throughput_per_100ticks": 5.682
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "light": {
+        "mean": {
+          "block_utilisation": 0.06794,
+          "completed": 13.8,
+          "deadlocks": 0.2,
+          "elapsed_ticks": 647.2,
+          "express_mean_delay": 0.72,
+          "local_max_wait": 2.6,
+          "local_mean_delay": 0.6178,
+          "mean_delay": 0.6724,
+          "p95_delay": 5.4,
+          "seed": 44.0,
+          "signal_waits": 9.4,
+          "spawned": 14.0,
+          "stuck": 0.2,
+          "throughput_per_100ticks": 2.1848
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.0453,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 756,
+              "express_mean_delay": 0.0,
+              "local_max_wait": 0,
+              "local_mean_delay": 0.0,
+              "mean_delay": 0.0,
+              "p95_delay": 0,
+              "policy": "priority",
+              "scenario": "light",
+              "seed": 42,
+              "signal_waits": 0,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 1.852
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0743,
+              "completed": 13,
+              "deadlocks": 1,
+              "elapsed_ticks": 528,
+              "express_mean_delay": 1.6,
+              "local_max_wait": 3,
+              "local_mean_delay": 0.714,
+              "mean_delay": 2.077,
+              "p95_delay": 14,
+              "policy": "priority",
+              "scenario": "light",
+              "seed": 43,
+              "signal_waits": 29,
+              "spawned": 14,
+              "stuck": 1,
+              "throughput_per_100ticks": 2.462
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0583,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 778,
+              "express_mean_delay": 0.0,
+              "local_max_wait": 3,
+              "local_mean_delay": 0.375,
+              "mean_delay": 0.214,
+              "p95_delay": 3,
+              "policy": "priority",
+              "scenario": "light",
+              "seed": 44,
+              "signal_waits": 3,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 1.799
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0889,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 533,
+              "express_mean_delay": 0.0,
+              "local_max_wait": 5,
+              "local_mean_delay": 1.75,
+              "mean_delay": 0.5,
+              "p95_delay": 5,
+              "policy": "priority",
+              "scenario": "light",
+              "seed": 45,
+              "signal_waits": 7,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 2.627
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0729,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 641,
+              "express_mean_delay": 2.0,
+              "local_max_wait": 2,
+              "local_mean_delay": 0.25,
+              "mean_delay": 0.571,
+              "p95_delay": 5,
+              "policy": "priority",
+              "scenario": "light",
+              "seed": 46,
+              "signal_waits": 8,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 2.184
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "rush_hour": {
+        "mean": {
+          "block_utilisation": 0.23776000000000003,
+          "completed": 54.2,
+          "deadlocks": 1.8,
+          "elapsed_ticks": 695.4,
+          "express_mean_delay": 5.4,
+          "local_max_wait": 17.0,
+          "local_mean_delay": 3.6881999999999997,
+          "mean_delay": 4.4078,
+          "p95_delay": 17.2,
+          "seed": 44.0,
+          "signal_waits": 244.0,
+          "spawned": 56.0,
+          "stuck": 1.8,
+          "throughput_per_100ticks": 7.8506
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.2241,
+              "completed": 55,
+              "deadlocks": 1,
+              "elapsed_ticks": 713,
+              "express_mean_delay": 4.519,
+              "local_max_wait": 9,
+              "local_mean_delay": 2.842,
+              "mean_delay": 3.764,
+              "p95_delay": 15,
+              "policy": "priority",
+              "scenario": "rush_hour",
+              "seed": 42,
+              "signal_waits": 209,
+              "spawned": 56,
+              "stuck": 1,
+              "throughput_per_100ticks": 7.714
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2606,
+              "completed": 54,
+              "deadlocks": 2,
+              "elapsed_ticks": 647,
+              "express_mean_delay": 6.52,
+              "local_max_wait": 22,
+              "local_mean_delay": 2.556,
+              "mean_delay": 4.444,
+              "p95_delay": 19,
+              "policy": "priority",
+              "scenario": "rush_hour",
+              "seed": 43,
+              "signal_waits": 241,
+              "spawned": 56,
+              "stuck": 2,
+              "throughput_per_100ticks": 8.346
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2218,
+              "completed": 55,
+              "deadlocks": 1,
+              "elapsed_ticks": 763,
+              "express_mean_delay": 5.615,
+              "local_max_wait": 19,
+              "local_mean_delay": 5.636,
+              "mean_delay": 5.255,
+              "p95_delay": 21,
+              "policy": "priority",
+              "scenario": "rush_hour",
+              "seed": 44,
+              "signal_waits": 298,
+              "spawned": 56,
+              "stuck": 1,
+              "throughput_per_100ticks": 7.208
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2065,
+              "completed": 55,
+              "deadlocks": 1,
+              "elapsed_ticks": 759,
+              "express_mean_delay": 1.846,
+              "local_max_wait": 14,
+              "local_mean_delay": 2.0,
+              "mean_delay": 2.018,
+              "p95_delay": 10,
+              "policy": "priority",
+              "scenario": "rush_hour",
+              "seed": 45,
+              "signal_waits": 114,
+              "spawned": 56,
+              "stuck": 1,
+              "throughput_per_100ticks": 7.246
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2758,
+              "completed": 52,
+              "deadlocks": 4,
+              "elapsed_ticks": 595,
+              "express_mean_delay": 8.5,
+              "local_max_wait": 21,
+              "local_mean_delay": 5.407,
+              "mean_delay": 6.558,
+              "p95_delay": 21,
+              "policy": "priority",
+              "scenario": "rush_hour",
+              "seed": 46,
+              "signal_waits": 358,
+              "spawned": 56,
+              "stuck": 4,
+              "throughput_per_100ticks": 8.739
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "single_track_bottleneck": {
+        "mean": {
+          "block_utilisation": 0.27814,
+          "completed": 46.2,
+          "deadlocks": 1.8,
+          "elapsed_ticks": 658.6,
+          "express_mean_delay": 8.844,
+          "local_max_wait": 23.0,
+          "local_mean_delay": 5.029999999999999,
+          "mean_delay": 6.775,
+          "p95_delay": 23.2,
+          "seed": 44.0,
+          "signal_waits": 322.4,
+          "spawned": 48.0,
+          "stuck": 1.8,
+          "throughput_per_100ticks": 7.149800000000001
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.2354,
+              "completed": 47,
+              "deadlocks": 1,
+              "elapsed_ticks": 847,
+              "express_mean_delay": 6.417,
+              "local_max_wait": 14,
+              "local_mean_delay": 3.0,
+              "mean_delay": 3.83,
+              "p95_delay": 14,
+              "policy": "priority",
+              "scenario": "single_track_bottleneck",
+              "seed": 42,
+              "signal_waits": 180,
+              "spawned": 48,
+              "stuck": 1,
+              "throughput_per_100ticks": 5.549
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2766,
+              "completed": 47,
+              "deadlocks": 1,
+              "elapsed_ticks": 582,
+              "express_mean_delay": 6.737,
+              "local_max_wait": 30,
+              "local_mean_delay": 8.211,
+              "mean_delay": 7.043,
+              "p95_delay": 22,
+              "policy": "priority",
+              "scenario": "single_track_bottleneck",
+              "seed": 43,
+              "signal_waits": 332,
+              "spawned": 48,
+              "stuck": 1,
+              "throughput_per_100ticks": 8.076
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3004,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 590,
+              "express_mean_delay": 11.087,
+              "local_max_wait": 19,
+              "local_mean_delay": 3.125,
+              "mean_delay": 7.521,
+              "p95_delay": 30,
+              "policy": "priority",
+              "scenario": "single_track_bottleneck",
+              "seed": 44,
+              "signal_waits": 361,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 8.136
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2721,
+              "completed": 44,
+              "deadlocks": 4,
+              "elapsed_ticks": 611,
+              "express_mean_delay": 6.579,
+              "local_max_wait": 11,
+              "local_mean_delay": 2.214,
+              "mean_delay": 5.659,
+              "p95_delay": 19,
+              "policy": "priority",
+              "scenario": "single_track_bottleneck",
+              "seed": 45,
+              "signal_waits": 269,
+              "spawned": 48,
+              "stuck": 4,
+              "throughput_per_100ticks": 7.201
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3062,
+              "completed": 45,
+              "deadlocks": 3,
+              "elapsed_ticks": 663,
+              "express_mean_delay": 13.4,
+              "local_max_wait": 41,
+              "local_mean_delay": 8.6,
+              "mean_delay": 9.822,
+              "p95_delay": 31,
+              "policy": "priority",
+              "scenario": "single_track_bottleneck",
+              "seed": 46,
+              "signal_waits": 470,
+              "spawned": 48,
+              "stuck": 3,
+              "throughput_per_100ticks": 6.787
+            },
+            "seed": 46
+          }
+        ]
+      }
+    },
+    "railway": {
+      "disruption": {
+        "mean": {
+          "block_utilisation": 0.25898000000000004,
+          "completed": 41.0,
+          "deadlocks": 0.0,
+          "elapsed_ticks": 640.8,
+          "express_mean_delay": 28.8882,
+          "local_max_wait": 92.6,
+          "local_mean_delay": 22.892400000000002,
+          "mean_delay": 24.7316,
+          "p95_delay": 70.8,
+          "seed": 44.0,
+          "signal_waits": 1014.0,
+          "spawned": 41.0,
+          "stuck": 0.0,
+          "throughput_per_100ticks": 6.6202
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.2866,
+              "completed": 41,
+              "deadlocks": 0,
+              "elapsed_ticks": 571,
+              "express_mean_delay": 32.0,
+              "local_max_wait": 123,
+              "local_mean_delay": 25.105,
+              "mean_delay": 25.732,
+              "p95_delay": 91,
+              "policy": "railway",
+              "scenario": "disruption",
+              "seed": 42,
+              "signal_waits": 1055,
+              "spawned": 41,
+              "stuck": 0,
+              "throughput_per_100ticks": 7.18
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3345,
+              "completed": 41,
+              "deadlocks": 0,
+              "elapsed_ticks": 555,
+              "express_mean_delay": 48.273,
+              "local_max_wait": 109,
+              "local_mean_delay": 37.0,
+              "mean_delay": 42.268,
+              "p95_delay": 109,
+              "policy": "railway",
+              "scenario": "disruption",
+              "seed": 43,
+              "signal_waits": 1733,
+              "spawned": 41,
+              "stuck": 0,
+              "throughput_per_100ticks": 7.387
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.1873,
+              "completed": 41,
+              "deadlocks": 0,
+              "elapsed_ticks": 732,
+              "express_mean_delay": 15.533,
+              "local_max_wait": 29,
+              "local_mean_delay": 7.8,
+              "mean_delay": 11.829,
+              "p95_delay": 33,
+              "policy": "railway",
+              "scenario": "disruption",
+              "seed": 44,
+              "signal_waits": 485,
+              "spawned": 41,
+              "stuck": 0,
+              "throughput_per_100ticks": 5.601
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3033,
+              "completed": 41,
+              "deadlocks": 0,
+              "elapsed_ticks": 511,
+              "express_mean_delay": 32.857,
+              "local_max_wait": 106,
+              "local_mean_delay": 29.733,
+              "mean_delay": 29.122,
+              "p95_delay": 80,
+              "policy": "railway",
+              "scenario": "disruption",
+              "seed": 45,
+              "signal_waits": 1194,
+              "spawned": 41,
+              "stuck": 0,
+              "throughput_per_100ticks": 8.023
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.1832,
+              "completed": 41,
+              "deadlocks": 0,
+              "elapsed_ticks": 835,
+              "express_mean_delay": 15.778,
+              "local_max_wait": 96,
+              "local_mean_delay": 14.824,
+              "mean_delay": 14.707,
+              "p95_delay": 41,
+              "policy": "railway",
+              "scenario": "disruption",
+              "seed": 46,
+              "signal_waits": 603,
+              "spawned": 41,
+              "stuck": 0,
+              "throughput_per_100ticks": 4.91
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "freight_surge": {
+        "mean": {
+          "block_utilisation": 0.30704,
+          "completed": 48.0,
+          "deadlocks": 0.0,
+          "elapsed_ticks": 776.8,
+          "express_mean_delay": 39.9348,
+          "local_max_wait": 97.8,
+          "local_mean_delay": 32.5964,
+          "mean_delay": 33.1082,
+          "p95_delay": 99.8,
+          "seed": 44.0,
+          "signal_waits": 1589.2,
+          "spawned": 48.0,
+          "stuck": 0.0,
+          "throughput_per_100ticks": 6.2124
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.3505,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 815,
+              "express_mean_delay": 51.154,
+              "local_max_wait": 250,
+              "local_mean_delay": 69.0,
+              "mean_delay": 75.562,
+              "p95_delay": 240,
+              "policy": "railway",
+              "scenario": "freight_surge",
+              "seed": 42,
+              "signal_waits": 3627,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 5.89
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3085,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 835,
+              "express_mean_delay": 49.5,
+              "local_max_wait": 69,
+              "local_mean_delay": 24.091,
+              "mean_delay": 18.5,
+              "p95_delay": 62,
+              "policy": "railway",
+              "scenario": "freight_surge",
+              "seed": 43,
+              "signal_waits": 888,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 5.749
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3014,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 715,
+              "express_mean_delay": 39.222,
+              "local_max_wait": 70,
+              "local_mean_delay": 24.812,
+              "mean_delay": 29.5,
+              "p95_delay": 77,
+              "policy": "railway",
+              "scenario": "freight_surge",
+              "seed": 44,
+              "signal_waits": 1416,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 6.713
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3035,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 703,
+              "express_mean_delay": 29.727,
+              "local_max_wait": 41,
+              "local_mean_delay": 25.857,
+              "mean_delay": 21.396,
+              "p95_delay": 57,
+              "policy": "railway",
+              "scenario": "freight_surge",
+              "seed": 45,
+              "signal_waits": 1027,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 6.828
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2713,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 816,
+              "express_mean_delay": 30.071,
+              "local_max_wait": 59,
+              "local_mean_delay": 19.222,
+              "mean_delay": 20.583,
+              "p95_delay": 63,
+              "policy": "railway",
+              "scenario": "freight_surge",
+              "seed": 46,
+              "signal_waits": 988,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 5.882
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "light": {
+        "mean": {
+          "block_utilisation": 0.06884,
+          "completed": 14.0,
+          "deadlocks": 0.0,
+          "elapsed_ticks": 650.6,
+          "express_mean_delay": 5.8534,
+          "local_max_wait": 16.4,
+          "local_mean_delay": 4.8536,
+          "mean_delay": 5.0286,
+          "p95_delay": 19.8,
+          "seed": 44.0,
+          "signal_waits": 70.4,
+          "spawned": 14.0,
+          "stuck": 0.0,
+          "throughput_per_100ticks": 2.214
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.0448,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 764,
+              "express_mean_delay": 2.667,
+              "local_max_wait": 21,
+              "local_mean_delay": 8.143,
+              "mean_delay": 5.571,
+              "p95_delay": 21,
+              "policy": "railway",
+              "scenario": "light",
+              "seed": 42,
+              "signal_waits": 78,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 1.832
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.08,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 528,
+              "express_mean_delay": 10.6,
+              "local_max_wait": 28,
+              "local_mean_delay": 6.5,
+              "mean_delay": 8.143,
+              "p95_delay": 29,
+              "policy": "railway",
+              "scenario": "light",
+              "seed": 43,
+              "signal_waits": 114,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 2.652
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0575,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 785,
+              "express_mean_delay": 4.333,
+              "local_max_wait": 7,
+              "local_mean_delay": 3.0,
+              "mean_delay": 3.214,
+              "p95_delay": 9,
+              "policy": "railway",
+              "scenario": "light",
+              "seed": 44,
+              "signal_waits": 45,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 1.783
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0887,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 534,
+              "express_mean_delay": 1.667,
+              "local_max_wait": 17,
+              "local_mean_delay": 4.5,
+              "mean_delay": 4.429,
+              "p95_delay": 17,
+              "policy": "railway",
+              "scenario": "light",
+              "seed": 45,
+              "signal_waits": 62,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 2.622
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.0732,
+              "completed": 14,
+              "deadlocks": 0,
+              "elapsed_ticks": 642,
+              "express_mean_delay": 10.0,
+              "local_max_wait": 9,
+              "local_mean_delay": 2.125,
+              "mean_delay": 3.786,
+              "p95_delay": 23,
+              "policy": "railway",
+              "scenario": "light",
+              "seed": 46,
+              "signal_waits": 53,
+              "spawned": 14,
+              "stuck": 0,
+              "throughput_per_100ticks": 2.181
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "rush_hour": {
+        "mean": {
+          "block_utilisation": 0.24689999999999998,
+          "completed": 56.0,
+          "deadlocks": 0.0,
+          "elapsed_ticks": 717.6,
+          "express_mean_delay": 15.9314,
+          "local_max_wait": 47.2,
+          "local_mean_delay": 13.6082,
+          "mean_delay": 14.9536,
+          "p95_delay": 46.4,
+          "seed": 44.0,
+          "signal_waits": 837.4,
+          "spawned": 56.0,
+          "stuck": 0.0,
+          "throughput_per_100ticks": 7.856
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.2275,
+              "completed": 56,
+              "deadlocks": 0,
+              "elapsed_ticks": 723,
+              "express_mean_delay": 15.321,
+              "local_max_wait": 36,
+              "local_mean_delay": 10.263,
+              "mean_delay": 12.857,
+              "p95_delay": 44,
+              "policy": "railway",
+              "scenario": "rush_hour",
+              "seed": 42,
+              "signal_waits": 720,
+              "spawned": 56,
+              "stuck": 0,
+              "throughput_per_100ticks": 7.746
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2789,
+              "completed": 56,
+              "deadlocks": 0,
+              "elapsed_ticks": 688,
+              "express_mean_delay": 26.423,
+              "local_max_wait": 60,
+              "local_mean_delay": 13.741,
+              "mean_delay": 20.304,
+              "p95_delay": 60,
+              "policy": "railway",
+              "scenario": "rush_hour",
+              "seed": 43,
+              "signal_waits": 1137,
+              "spawned": 56,
+              "stuck": 0,
+              "throughput_per_100ticks": 8.14
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2305,
+              "completed": 56,
+              "deadlocks": 0,
+              "elapsed_ticks": 783,
+              "express_mean_delay": 13.815,
+              "local_max_wait": 38,
+              "local_mean_delay": 16.318,
+              "mean_delay": 15.5,
+              "p95_delay": 35,
+              "policy": "railway",
+              "scenario": "rush_hour",
+              "seed": 44,
+              "signal_waits": 868,
+              "spawned": 56,
+              "stuck": 0,
+              "throughput_per_100ticks": 7.152
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2186,
+              "completed": 56,
+              "deadlocks": 0,
+              "elapsed_ticks": 769,
+              "express_mean_delay": 11.962,
+              "local_max_wait": 60,
+              "local_mean_delay": 12.857,
+              "mean_delay": 12.411,
+              "p95_delay": 52,
+              "policy": "railway",
+              "scenario": "rush_hour",
+              "seed": 45,
+              "signal_waits": 695,
+              "spawned": 56,
+              "stuck": 0,
+              "throughput_per_100ticks": 7.282
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.279,
+              "completed": 56,
+              "deadlocks": 0,
+              "elapsed_ticks": 625,
+              "express_mean_delay": 12.136,
+              "local_max_wait": 42,
+              "local_mean_delay": 14.862,
+              "mean_delay": 13.696,
+              "p95_delay": 41,
+              "policy": "railway",
+              "scenario": "rush_hour",
+              "seed": 46,
+              "signal_waits": 767,
+              "spawned": 56,
+              "stuck": 0,
+              "throughput_per_100ticks": 8.96
+            },
+            "seed": 46
+          }
+        ]
+      },
+      "single_track_bottleneck": {
+        "mean": {
+          "block_utilisation": 0.2926,
+          "completed": 48.0,
+          "deadlocks": 0.0,
+          "elapsed_ticks": 684.6,
+          "express_mean_delay": 22.7952,
+          "local_max_wait": 72.2,
+          "local_mean_delay": 23.516,
+          "mean_delay": 24.5916,
+          "p95_delay": 64.6,
+          "seed": 44.0,
+          "signal_waits": 1180.4,
+          "spawned": 48.0,
+          "stuck": 0.0,
+          "throughput_per_100ticks": 7.135599999999999
+        },
+        "runs": [
+          {
+            "metrics": {
+              "block_utilisation": 0.2367,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 875,
+              "express_mean_delay": 14.0,
+              "local_max_wait": 58,
+              "local_mean_delay": 13.167,
+              "mean_delay": 14.896,
+              "p95_delay": 49,
+              "policy": "railway",
+              "scenario": "single_track_bottleneck",
+              "seed": 42,
+              "signal_waits": 715,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 5.486
+            },
+            "seed": 42
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.278,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 625,
+              "express_mean_delay": 13.579,
+              "local_max_wait": 66,
+              "local_mean_delay": 24.789,
+              "mean_delay": 20.312,
+              "p95_delay": 64,
+              "policy": "railway",
+              "scenario": "single_track_bottleneck",
+              "seed": 43,
+              "signal_waits": 975,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 7.68
+            },
+            "seed": 43
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.2997,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 624,
+              "express_mean_delay": 20.826,
+              "local_max_wait": 58,
+              "local_mean_delay": 18.062,
+              "mean_delay": 20.604,
+              "p95_delay": 58,
+              "policy": "railway",
+              "scenario": "single_track_bottleneck",
+              "seed": 44,
+              "signal_waits": 989,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 7.692
+            },
+            "seed": 44
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3214,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 616,
+              "express_mean_delay": 37.571,
+              "local_max_wait": 103,
+              "local_mean_delay": 33.5,
+              "mean_delay": 38.625,
+              "p95_delay": 98,
+              "policy": "railway",
+              "scenario": "single_track_bottleneck",
+              "seed": 45,
+              "signal_waits": 1854,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 7.792
+            },
+            "seed": 45
+          },
+          {
+            "metrics": {
+              "block_utilisation": 0.3272,
+              "completed": 48,
+              "deadlocks": 0,
+              "elapsed_ticks": 683,
+              "express_mean_delay": 28.0,
+              "local_max_wait": 76,
+              "local_mean_delay": 28.062,
+              "mean_delay": 28.521,
+              "p95_delay": 54,
+              "policy": "railway",
+              "scenario": "single_track_bottleneck",
+              "seed": 46,
+              "signal_waits": 1369,
+              "spawned": 48,
+              "stuck": 0,
+              "throughput_per_100ticks": 7.028
+            },
+            "seed": 46
+          }
+        ]
+      }
+    }
+  },
+  "scenarios": [
+    "light",
+    "rush_hour",
+    "single_track_bottleneck",
+    "disruption",
+    "freight_surge"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "simulation_only": true,
+  "ticks": null
+}
