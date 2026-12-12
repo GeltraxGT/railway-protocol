@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railway Protocol — request scheduling as railway signalling (simulation)</title>
+<meta name="description" content="In-browser simulation of request scheduling as railway signalling: block sections, a single-track stretch, fifo vs priority vs route-locking policies on identical demand.">
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --panel: #fffdf6;
+    --ink: #1d2521;
+    --muted: #5b665f;
+    --line: #d8cfba;
+    --red: #c62828;
+    --green: #1e7d32;
+    --amber: #b07d1e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  main { max-width: 1060px; margin: 0 auto; padding: 28px 18px 48px; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    margin: 0 0 6px;
+    letter-spacing: 0.01em;
+  }
+  h2 { font-family: Georgia, "Times New Roman", serif; margin: 0 0 10px; font-size: 1.25rem; }
+  .lede { color: var(--muted); max-width: 72ch; margin: 0 0 14px; }
+  .honest {
+    border: 2px solid var(--amber);
+    background: #fdf6df;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 0 0 18px;
+    max-width: 82ch;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 0 0 18px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    align-items: end;
+  }
+  fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: 8px 12px 10px; }
+  legend { font-weight: 700; padding: 0 4px; }
+  .policy-options { display: flex; gap: 14px; flex-wrap: wrap; }
+  .policy-options label { cursor: pointer; font-weight: 600; }
+  button, select {
+    font: inherit;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--ink);
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover { background: #efe7d3; }
+  button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px;
+  }
+  .transport { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
+  .transport label { display: grid; gap: 4px; font-weight: 600; }
+  #policy-note { margin: 12px 0 0; max-width: 82ch; }
+  .stage { position: relative; }
+  #loading {
+    padding: 64px 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  #board { width: 100%; height: auto; display: block; }
+  #board[hidden] { display: none; }
+  .station-name { font: 700 15px Georgia, serif; fill: var(--ink); }
+  .station-sub, .lane-label { font: 12px system-ui, sans-serif; fill: var(--muted); }
+  .stretch-label { font: 700 14px system-ui, sans-serif; fill: #7a5410; letter-spacing: 0.08em; }
+  .stretch-sub { font: 12px system-ui, sans-serif; fill: #7a5410; }
+  .signal-word { font: 800 11px system-ui, sans-serif; }
+  .train-id { font: 800 12px system-ui, sans-serif; fill: #ffffff; }
+  .train-cls { font: 700 8.5px system-ui, sans-serif; fill: #ffffff; letter-spacing: 0.08em; }
+  .deadlock-tag { font: 800 11px system-ui, sans-serif; fill: var(--red); letter-spacing: 0.06em; }
+  .banner {
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 14px 0 0;
+    font-weight: 600;
+  }
+  .banner-deadlock { background: #fdecea; border: 2px solid var(--red); color: #6d1414; }
+  .banner-done { background: #e8f5e9; border: 2px solid var(--green); color: #123d1a; }
+  .counters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .counters li {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--paper);
+  }
+  .counters .counter-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .counters .counter-value { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.98rem; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .columns .panel { margin: 0; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 0.94rem; }
+  th:nth-child(1), td:nth-child(1) { width: 18%; }
+  th:nth-child(2), td:nth-child(2) { width: 26%; }
+  th:nth-child(3), td:nth-child(3) { width: 32%; }
+  th:nth-child(4), td:nth-child(4) { width: 24%; }
+  th { font-size: 0.85rem; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+  tr.current td { background: #fdf6df; font-weight: 700; }
+  #demand-list, #event-log { margin: 0; padding-left: 20px; }
+  #event-log li { margin-bottom: 6px; }
+  .log-time { font-family: ui-monospace, Menlo, monospace; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .swatch {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    border: 1.5px solid var(--ink);
+    vertical-align: -2px;
+    margin-right: 6px;
+  }
+  .signal-dot {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    vertical-align: -1px;
+    margin-right: 5px;
+  }
+  .keys { color: var(--muted); }
+  kbd {
+    font-family: ui-monospace, Menlo, monospace;
+    border: 1px solid var(--muted);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0 5px;
+    background: var(--panel);
+    color: var(--ink);
+  }
+  footer { color: var(--muted); max-width: 82ch; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Railway Protocol</h1>
+  <p class="lede">
+    Request scheduling as railway signalling. Trains run between Alder and Gale;
+    the stretch from Cinder to Ember, through Dune Halt, is single-track — one
+    train either direction, and Dune Halt has no passing loop. Switch the
+    signalling policy and watch what happens to the <em>identical demand</em>:
+    the same eight trains, the same departure ticks, nothing re-rolled.
+  </p>
+  <p class="honest">
+    <strong>Honest label:</strong> this is an in-browser simulation mirroring the
+    core rules in <code>CONTRACT.md</code> — block sections, single-track
+    occupancy, route locking. It is not live railway data, and it is not the
+    Python core; it is a small deterministic model of the same rules so the
+    deadlock (and its prevention) is visible.
+  </p>
+
+  <section class="panel" aria-labelledby="controls-heading">
+    <h2 id="controls-heading">Signalling policy</h2>
+    <div class="controls">
+      <fieldset>
+        <legend>Policy (same demand every time)</legend>
+        <div class="policy-options">
+          <label><input type="radio" name="policy" value="fifo" checked> fifo</label>
+          <label><input type="radio" name="policy" value="priority"> priority</label>
+          <label><input type="radio" name="policy" value="railway"> railway</label>
+        </div>
+      </fieldset>
+      <div class="transport">
+        <button type="button" id="play-btn" aria-pressed="true">Pause</button>
+        <button type="button" id="step-btn">Step +0.5 ticks</button>
+        <button type="button" id="restart-btn">Restart</button>
+        <label>Speed
+          <select id="speed">
+            <option value="1.5">slow</option>
+            <option value="3" selected>normal</option>
+            <option value="6">fast</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p id="policy-note"></p>
+    <p id="reduced-motion-note" hidden>
+      Reduced motion is on, so the simulation starts paused. Use
+      <strong>Step +0.5 ticks</strong> (or the <kbd>.</kbd> key) to advance it
+      in still frames, or press Play if you want it to move.
+    </p>
+    <p class="keys">
+      Keyboard: <kbd>1</kbd> fifo · <kbd>2</kbd> priority · <kbd>3</kbd> railway ·
+      <kbd>P</kbd> play/pause · <kbd>.</kbd> or <kbd>→</kbd> step ·
+      <kbd>R</kbd> restart. All controls are also reachable with
+      <kbd>Tab</kbd>.
+    </p>
+  </section>
+
+  <section class="panel stage" aria-labelledby="stage-heading">
+    <h2 id="stage-heading">The line</h2>
+    <div id="loading" role="status">Loading simulation…</div>
+    <svg id="board" viewBox="0 24 1000 336" role="img" hidden
+         aria-label="Railway line from Alder to Gale with a single-track stretch between Cinder and Ember."></svg>
+    <noscript><p>This demo needs JavaScript: the simulation runs entirely in your browser.</p></noscript>
+    <ul class="legend" aria-label="Legend">
+      <li><span class="swatch" style="background:#0f766e"></span>express train (fast, skips stops)</li>
+      <li><span class="swatch" style="background:#b45309"></span>local train (stops everywhere)</li>
+      <li><span class="swatch" style="background:#9a3412"></span>freight train (slow)</li>
+      <li><span class="signal-dot" style="background:#1e7d32"></span><strong>GO</strong> signal — block ahead clear</li>
+      <li><span class="signal-dot" style="background:#c62828"></span><strong>STOP</strong> signal — block ahead occupied or route locked</li>
+      <li><span class="swatch" style="background:#f3dfae"></span>single-track stretch</li>
+    </ul>
+    <p>
+      Signals carry a text label — <strong>GO</strong> or <strong>STOP</strong> —
+      never colour alone. A signal says whether the block ahead is clear; the
+      policy decides which waiting train goes first.
+    </p>
+    <div id="status-banner" class="banner" role="status" aria-live="polite" hidden></div>
+    <ul class="counters" aria-label="Simulation counters">
+      <li><span class="counter-label">Completed</span>
+          <span class="counter-value" id="c-completed">0 of 8 trains completed</span></li>
+      <li><span class="counter-label">Delay</span>
+          <span class="counter-value" id="c-delay">no completed trains yet</span></li>
+      <li><span class="counter-label">Deadlocks</span>
+          <span class="counter-value" id="c-deadlocks">0 deadlocks</span></li>
+      <li><span class="counter-label">Waiting</span>
+          <span class="counter-value" id="c-waiting">0 trains waiting at signals</span></li>
+      <li><span class="counter-label">Clock</span>
+          <span class="counter-value" id="c-clock">simulation clock 0.0 ticks</span></li>
+    </ul>
+    <p>
+      Delay is actual arrival minus free-flow arrival (no contention), in ticks,
+      averaged over completed trains only — so a policy that deadlocks can show
+      a deceptively small delay. Read it next to the completed count and the
+      deadlock count.
+    </p>
+  </section>
+
+  <div class="columns">
+    <section class="panel" aria-labelledby="results-heading">
+      <h2 id="results-heading">Policies on identical demand</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Policy</th>
+            <th scope="col">Completed trains</th>
+            <th scope="col">Mean delay (completed only)</th>
+            <th scope="col">Deadlocks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-policy="fifo"><td>fifo</td><td>not run yet</td><td>—</td><td>—</td></tr>
+          <tr data-policy="priority"><td>priority</td><td>not run yet</td><td>—</td><td>—</td></tr>
+          <tr data-policy="railway"><td>railway</td><td>not run yet</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Rows fill in as you run each policy in this session. Expect the honest
+        trade: route locking prevents deadlock by construction, but it is
+        rigid — opposing trains wait for the whole stretch to clear, so delay
+        under the railway policy is real, not hidden.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="demand-heading">
+      <h2 id="demand-heading">Identical demand</h2>
+      <ul id="demand-list"></ul>
+      <p>Switching policy resets the clock and replays exactly this list.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="log-heading">
+      <h2 id="log-heading">Signal box log</h2>
+      <ul id="event-log"><li>No events yet.</li></ul>
+    </section>
+  </div>
+
+  <footer>
+    <p>
+      The mapping to request scheduling: blocks are resource shards, the
+      single-track stretch is an exclusive lock with no passing loop, expresses
+      are latency-critical requests, locals are batch work that stops
+      everywhere, and freight is bulk transfer. Naive admission deadlocks;
+      priority alone still deadlocks; reserving the whole route before entering
+      — plus aging so low-priority work cannot starve — is what prevents it.
+      Simulation only.
+    </p>
+  </footer>
+</main>
+<script src="railway.js"></script>
+</body>
+</html>
