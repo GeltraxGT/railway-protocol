@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Railway Protocol CLI (simulation only).
+
+Usage:
+    bin/railway demo [--scenario S] [--seed N] [--ticks N]
+    bin/railway sim  [--policy P] [--scenario S] [--seed N] [--ticks N]
+    bin/railway bench [--seeds a,b,c,d,e] [--ticks N] [--out PATH]
+
+demo runs every policy on one scenario (identical seeded demand) and
+prints a comparison table; sim runs one policy/scenario; bench runs
+the full policies x scenarios x >=5 seeds benchmark into
+bench/results.json.
+
+Exit codes: 0 = success, 2 = refused / usage error (including: core
+simulation absent — demo/sim/bench then refuse gracefully and print no
+fabricated numbers), 1 = runtime error while simulating.
+"""
+import argparse
+import importlib.util
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_bench_module():
+    """Load bench/bench.py (shared core-loading, policies, scenarios)."""
+    path = REPO_ROOT / "bench" / "bench.py"
+    spec = importlib.util.spec_from_file_location("railway_bench", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+BENCH = load_bench_module()
+POLICIES = BENCH.POLICIES
+FALLBACK_SCENARIOS = BENCH.FALLBACK_SCENARIOS
+
+
+def refuse(message):
+    print(f"railway: refusing: {message}", file=sys.stderr)
+    return 2
+
+
+def get_core_or_refuse():
+    """Return (simulate, scenario_names, exit_code)."""
+    try:
+        simulate, scenario_names = BENCH.load_core()
+    except BENCH.CoreAbsent as exc:
+        return None, None, refuse(str(exc))
+    return simulate, scenario_names, None
+
+
+def check_policy_scenario(policy, scenario, scenario_names):
+    if policy is not None and policy not in POLICIES:
+        return refuse(
+            f"unknown policy {policy!r}; expected one of {', '.join(POLICIES)}"
+        )
+    if scenario is not None and scenario not in scenario_names:
+        return refuse(
+            f"unknown scenario {scenario!r}; expected one of "
+            f"{', '.join(scenario_names)}"
+        )
+    return None
+
+
+def format_value(value):
+    if isinstance(value, float):
+        return f"{value:.3f}".rstrip("0").rstrip(".") or "0"
+    return str(value)
+
+
+def cmd_sim(args):
+    simulate, scenario_names, code = get_core_or_refuse()
+    if code is not None:
+        return code
+    code = check_policy_scenario(args.policy, args.scenario, scenario_names)
+    if code is not None:
+        return code
+    try:
+        metrics = BENCH.call_simulate(
+            simulate, args.policy, args.scenario, args.seed, args.ticks
+        )
+    except Exception as exc:
+        print(f"railway: simulation failed: {exc.__class__.__name__}: {exc}",
+              file=sys.stderr)
+        return 1
+    print(
+        f"simulation only: policy={args.policy} scenario={args.scenario} "
+        f"seed={args.seed}"
+    )
+    for key in sorted(metrics):
+        print(f"  {key}: {format_value(metrics[key])}")
+    return 0
+
+
+def cmd_demo(args):
+    simulate, scenario_names, code = get_core_or_refuse()
+    if code is not None:
+        return code
+    code = check_policy_scenario(None, args.scenario, scenario_names)
+    if code is not None:
+        return code
+    rows = []
+    try:
+        for policy in POLICIES:
+            metrics = BENCH.call_simulate(
+                simulate, policy, args.scenario, args.seed, args.ticks
+            )
+            rows.append((policy, metrics))
+    except Exception as exc:
+        print(f"railway: simulation failed: {exc.__class__.__name__}: {exc}",
+              file=sys.stderr)
+        return 1
+    columns = [
+        "completed", "spawned", "throughput_per_100ticks", "mean_delay",
+        "p95_delay", "express_mean_delay", "local_mean_delay",
+        "local_max_wait", "deadlocks", "stuck", "signal_waits",
+        "block_utilisation",
+    ]
+    present = [c for c in columns if any(c in m for _, m in rows)]
+    extra = sorted({k for _, m in rows for k in m} - set(present))
+    columns = present + extra
+    print(
+        f"Railway Protocol demo (simulation only): scenario={args.scenario} "
+        f"seed={args.seed}, identical demand per policy"
+    )
+    header = ["policy"] + columns
+    table = [header] + [
+        [policy] + [format_value(m.get(c, "-")) for c in columns]
+        for policy, m in rows
+    ]
+    widths = [max(len(row[i]) for row in table) for i in range(len(header))]
+    for row in table:
+        print("  ".join(cell.ljust(widths[i]) for i, cell in enumerate(row)))
+    print(
+        "Read delay alongside completed/spawned, stuck and deadlocks: "
+        "delay covers completed trains only."
+    )
+    return 0
+
+
+def cmd_bench(args):
+    bench_argv = []
+    if args.seeds is not None:
+        bench_argv += ["--seeds", args.seeds]
+    if args.ticks is not None:
+        bench_argv += ["--ticks", str(args.ticks)]
+    if args.out is not None:
+        bench_argv += ["--out", args.out]
+    return BENCH.main(bench_argv)
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(
+        prog="railway",
+        description="Railway Protocol CLI (simulation only): request "
+        "scheduling as railway signalling. Exit 0 ok, 2 refused/usage "
+        "(incl. core simulation absent), 1 runtime error.",
+    )
+    sub = parser.add_subparsers(dest="command", metavar="COMMAND")
+
+    demo = sub.add_parser(
+        "demo", help="compare all policies on one scenario, identical demand"
+    )
+    demo.add_argument("--scenario", default="single_track_bottleneck",
+                      help="scenario name (default: %(default)s)")
+    demo.add_argument("--seed", type=int, default=42,
+                      help="demand seed (default: %(default)s)")
+    demo.add_argument("--ticks", type=int, default=None,
+                      help="tick cap passed to simulate() if supported")
+    demo.set_defaults(func=cmd_demo)
+
+    sim = sub.add_parser("sim", help="run one policy on one scenario")
+    sim.add_argument("--policy", default="railway",
+                     help=f"one of {', '.join(POLICIES)} (default: %(default)s)")
+    sim.add_argument("--scenario", default="single_track_bottleneck",
+                     help="scenario name (default: %(default)s)")
+    sim.add_argument("--seed", type=int, default=42,
+                     help="demand seed (default: %(default)s)")
+    sim.add_argument("--ticks", type=int, default=None,
+                     help="tick cap passed to simulate() if supported")
+    sim.set_defaults(func=cmd_sim)
+
+    bench = sub.add_parser(
+        "bench",
+        help="policies x scenarios x >=5 seeds -> bench/results.json "
+        "(refuses, exit 2, if core absent)",
+    )
+    bench.add_argument("--seeds", default=None,
+                       help="comma-separated seeds, at least 5")
+    bench.add_argument("--ticks", type=int, default=None,
+                       help="tick cap passed to simulate() if supported")
+    bench.add_argument("--out", default=None,
+                       help="results path (default: bench/results.json)")
+    bench.set_defaults(func=cmd_bench)
+
+    return parser
+
+
+def main(argv=None):
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not hasattr(args, "func"):
+        parser.print_help(sys.stderr)
+        return 2
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
